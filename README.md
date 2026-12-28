@@ -8,6 +8,9 @@ Tasks, scripts and results of a test of 16 popular agent skills with Claude Code
 Run on 2026-12-28 with Claude Code 2.1.358 and `claude-sonnet-5-6`. The runs were made with
 [Daedalyze](https://github.com/naruhin/daedalyze), an open-source tool by the author of this test.
 
+The test was made with Claude Code: it prepared and ran everything within a budget set by the author, and wrote the scripts and this page.
+The tasks were written and graded by `claude-opus-5-5`.
+
 ## Results
 
 | Skill | From | Called when it should be |
