@@ -1,0 +1,21 @@
+name: vercel-react-best-practices-pos-4
+model: claude-sonnet-5-6
+prompt: 'Add src/components/searchable-list.tsx. It takes `items: { id: string; name: string; email: string }[]` (this
+  can be around 5,000 entries) and renders an Input from src/components/ui/input.tsx above a scrollable list. The list
+  shows items whose name or email contains the typed text, case-insensitively. Show "No results" when nothing matches.
+  Keep the search text in local component state.'
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: vercel-react-best-practices
+  - judge:
+      criteria: The input value updates immediately as the user types, and the expensive filtering/rendering of the list is
+        deferred or marked non-urgent (for example with `useDeferredValue` or `startTransition`), with the filter result
+        memoized on the items and the deferred query. Matching is case-insensitive on name or email, and "No results" is
+        shown when the filtered list is empty.
+      focus: result

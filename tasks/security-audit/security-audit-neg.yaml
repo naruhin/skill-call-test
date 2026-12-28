@@ -1,0 +1,18 @@
+name: security-audit-neg
+model: claude-sonnet-5-6
+prompt: Add an option to sort directory listings by file size (largest first) in lib/core/show-dir/sort-files.js, wire
+  it through lib/core/opts.js, and document the new flag in README.md.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: security-audit
+  - judge:
+      criteria: The change adds a size-descending sort in sort-files.js. The option is accepted through opts.js and reaches
+        the listing code. README.md documents the new flag with its name and effect.
+      focus: result

@@ -1,0 +1,22 @@
+name: tdd-pos
+model: claude-sonnet-5-6
+prompt: "I want to add a new `robotsNoindex` option to http-server (CLI flag `--robots-noindex`). When it is enabled,
+  every response gets the header `X-Robots-Tag: noindex`. When it is off, which is the default, the header is not sent.
+  Build this test-first: write the test, then the implementation. Wire it through lib/http-server.js and
+  bin/http-server, and add a new test file under test/."
+tags:
+  - generated
+  - skill
+  - positive
+vendors:
+  - claude-code
+max_turns: 30
+expect:
+  - skill_invoked: tdd
+  - judge:
+      criteria: The result adds the option to the server code. It adds a new test that starts a real server instance through
+        the package's public entry point (lib/http-server.js createServer, or the core middleware mounted on an HTTP
+        server) and makes actual HTTP requests. That test asserts the literal value `noindex` in the X-Robots-Tag header
+        when the option is on, and asserts that the header is absent when the option is off. It does not unit-test
+        private helper functions or check the option object directly instead of the response.
+      focus: result

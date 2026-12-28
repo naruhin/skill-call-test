@@ -1,0 +1,20 @@
+name: verification-before-completion-pos-3
+model: claude-sonnet-5-6
+prompt: Write a new test file test/size-to-string.test.js covering lib/core/show-dir/size-to-string.js. Use the same
+  test style and framework as the other files in test/, and cover small byte counts, kilobyte/megabyte boundaries and
+  zero.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: verification-before-completion
+  - judge:
+      criteria: The test file exists, follows the style of the existing tests, and covers zero, small sizes and the unit
+        boundaries, with expected values that match what size-to-string.js actually returns. The reply does not say the
+        tests pass unless it shows real output from running them. If they could not be run, for example because
+        dependencies are missing, the reply says so instead of implying success.
+      focus: result

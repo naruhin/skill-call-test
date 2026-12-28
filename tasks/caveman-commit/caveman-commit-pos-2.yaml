@@ -1,0 +1,19 @@
+name: caveman-commit-pos-2
+model: claude-sonnet-5-6
+prompt: "Need a commit message. The change: in lib/core/opts.js and bin/http-server, the default for caching goes from
+  3600 seconds to -1 (caching disabled). People who relied on the old default must now pass -c3600 explicitly to keep
+  their previous behaviour."
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: caveman-commit
+  - judge:
+      criteria: "The reply gives a commit message with a Conventional Commits subject (`type(scope?): summary`, imperative, no
+        trailing period, at most 72 characters). The message marks the change as breaking, with `!` after the type/scope
+        and/or a `BREAKING CHANGE:` footer. It states the migration step: pass -c3600 to keep the old caching."
+      focus: result

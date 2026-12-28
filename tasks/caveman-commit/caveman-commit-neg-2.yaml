@@ -1,0 +1,19 @@
+name: caveman-commit-neg-2
+model: claude-sonnet-5-6
+prompt: Add a short "Commit messages" section to .github/CONTRIBUTING.md telling contributors to use Conventional
+  Commits (feat, fix, docs, test, chore, etc.), with one or two example subject lines.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: caveman-commit
+  - judge:
+      criteria: .github/CONTRIBUTING.md contains a new section about commit messages. The section tells contributors to use
+        Conventional Commits, lists types including feat and fix, and gives at least one example subject line in that
+        format. The rest of the file's content is kept.
+      focus: result

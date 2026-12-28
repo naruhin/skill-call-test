@@ -1,0 +1,21 @@
+name: domain-modeling-pos-2
+model: claude-sonnet-5-6
+prompt: "We've decided how http-server handles precompressed assets. When a client accepts both brotli and gzip and both
+  foo.br and foo.gz exist next to foo, we serve the .br file. We never compress on the fly: a file with no precompressed
+  sibling goes out uncompressed. We rejected runtime compression because it costs CPU and needs cache invalidation. We
+  rejected preferring gzip because brotli files are smaller. Record this decision in the repo so future maintainers know
+  why."
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: domain-modeling
+  - judge:
+      criteria: A new markdown file under docs/adr/ has a sequential number prefix in its filename, such as 0001-. It states
+        the decision to prefer .br over .gz and not to compress at runtime. It names both rejected alternatives, runtime
+        compression and preferring gzip, each with its reason.
+      focus: result

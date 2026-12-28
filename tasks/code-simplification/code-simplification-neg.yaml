@@ -1,0 +1,19 @@
+name: code-simplification-neg
+model: claude-sonnet-5-6
+prompt: Write a new test file test/size-to-string.test.js with unit tests for lib/core/show-dir/size-to-string.js. Use
+  the same test framework and style as the existing files in test/. Don't change the library code.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: code-simplification
+  - judge:
+      criteria: A new test/size-to-string.test.js is created. It requires lib/core/show-dir/size-to-string.js and asserts its
+        output for several distinct inputs, using the same test library and style as the existing test files.
+        lib/core/show-dir/size-to-string.js is not modified.
+      focus: result

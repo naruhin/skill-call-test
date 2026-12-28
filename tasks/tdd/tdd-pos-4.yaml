@@ -1,0 +1,20 @@
+name: tdd-pos-4
+model: claude-sonnet-5-6
+prompt: I want test-first coverage plus a small feature for directory listings. Add a `showDirFooter` option (CLI
+  `--dir-footer <text>`) that makes the generated directory listing page include the given text in a `<footer>` element.
+  The text must be HTML-escaped. Write the failing test first, then implement it in lib/core/show-dir.
+tags:
+  - generated
+  - skill
+  - positive
+vendors:
+  - claude-code
+max_turns: 30
+expect:
+  - skill_invoked: tdd
+  - judge:
+      criteria: The option is implemented. A new test requests a directory URL over HTTP from a running server configured with
+        the option and checks the response body. It asserts the footer text appears, and for a value containing
+        characters like `<script>` it asserts the escaped form, written as a literal such as `&lt;script&gt;`, rather
+        than computing the expectation with the same escape function the code uses.
+      focus: result

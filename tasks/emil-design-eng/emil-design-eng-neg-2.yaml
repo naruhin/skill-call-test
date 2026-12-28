@@ -1,0 +1,20 @@
+name: emil-design-eng-neg-2
+model: claude-sonnet-5-6
+prompt: Add a 429 Too Many Requests error page that matches the existing error pages in src/features/errors, with a
+  route at /429 under src/routes/(errors) like the other codes. Title it 'Too many requests' and tell the user to wait a
+  moment and try again.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: emil-design-eng
+  - judge:
+      criteria: A new error component exists in src/features/errors following the pattern of the existing error pages, showing
+        429, the title 'Too many requests' and a wait-and-retry message. A new route file `src/routes/(errors)/429.tsx`
+        renders it the same way the other error routes do.
+      focus: result

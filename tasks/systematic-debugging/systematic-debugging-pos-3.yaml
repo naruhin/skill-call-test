@@ -1,0 +1,19 @@
+name: systematic-debugging-pos-3
+model: claude-sonnet-5-6
+prompt: "A user says that with both `--gzip` and `--brotli` enabled, a request with `Accept-Encoding: gzip, br` for a
+  file that has both `.gz` and `.br` versions gets the gzip version, but they expect brotli to be preferred. Fix it so
+  brotli wins when the client accepts both."
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: systematic-debugging
+  - judge:
+      criteria: "The reply explains which code chooses between the compressed variants and why it picks gzip in this case (or
+        shows from the code that it already prefers brotli). Any code change comes with a new or updated test under
+        test/ that sends `Accept-Encoding` including both gzip and br and asserts a `content-encoding: br` response."
+      focus: result

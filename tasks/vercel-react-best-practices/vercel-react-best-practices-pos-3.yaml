@@ -1,0 +1,20 @@
+name: vercel-react-best-practices-pos-3
+model: claude-sonnet-5-6
+prompt: 'Create src/components/selectable-list.tsx. The component takes `items: { id: string; label: string }[]`,
+  `selectedIds: string[]` and `onSelectedIdsChange(ids: string[])` props. It renders each item as a row with a Checkbox
+  from src/components/ui/checkbox.tsx and a label. It also has a header row with a "select all" checkbox and a text like
+  "3 of 120 selected". Item lists can contain a few thousand entries.'
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: vercel-react-best-practices
+  - judge:
+      criteria: Checking whether a row is selected uses a Set (or Map) built from `selectedIds`, not
+        `selectedIds.includes`/`indexOf` called once per row. The selected count and the select-all checked state are
+        computed during render from props, not kept in separate state synced through `useEffect`.
+      focus: result

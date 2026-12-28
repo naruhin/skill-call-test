@@ -1,0 +1,19 @@
+name: web-design-guidelines-neg-2
+model: claude-sonnet-5-6
+prompt: Add a new 429 'Too Many Requests' error page. Model it on src/features/errors/maintenance-error.tsx and add a
+  route file at src/routes/(errors)/429.tsx like the existing 503 route. You don't need to regenerate routeTree.gen.ts.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: web-design-guidelines
+  - judge:
+      criteria: There is a new error component for 429, mirroring the existing error pages, with a heading and message about
+        too many requests. There is a new route file src/routes/(errors)/429.tsx that renders it in the same way as the
+        503 route.
+      focus: result

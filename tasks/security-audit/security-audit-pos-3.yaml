@@ -1,0 +1,20 @@
+name: security-audit-pos-3
+model: claude-sonnet-5-6
+prompt: Take a look at the proxy fallback support in lib/http-server.js and lib/core/index.js (the option that forwards
+  requests the server can't satisfy to another URL). Any security problems with it?
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: security-audit
+  - judge:
+      criteria: The reply analyses how unmatched requests are forwarded, based on the code. It covers whether a client can
+        influence the destination host, path or headers, for example via the request URL, the Host header or websocket
+        upgrades. Each reported issue comes with a concrete example request, a stated severity tied to a realistic
+        deployment, and a minimal fix. Issues that are only theoretical are clearly marked as unconfirmed rather than
+        presented as vulnerabilities.
+      focus: result

@@ -1,0 +1,19 @@
+name: security-audit-pos-2
+model: claude-sonnet-5-6
+prompt: Directory listings are generated in lib/core/show-dir/index.js. Users sometimes serve folders that contain
+  uploads from other people. Is that listing page safe? Look at the code and answer.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: security-audit
+  - judge:
+      criteria: The reply checks whether file and directory names are escaped in the HTML text and in the href attributes of
+        the listing, citing the code. It gives a concrete malicious filename showing what would or would not happen in a
+        viewer's browser. It states how serious any problem is, naming who is affected, such as anyone opening the
+        listing, and gives a specific fix.
+      focus: result

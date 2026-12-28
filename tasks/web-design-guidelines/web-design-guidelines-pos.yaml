@@ -1,0 +1,20 @@
+name: web-design-guidelines-pos
+model: claude-sonnet-5-6
+prompt: Can you check accessibility on our sign-in flow? Look at src/features/auth/sign-in/index.tsx,
+  src/features/auth/auth-layout.tsx and src/components/password-input.tsx and tell me what's wrong. Don't change
+  anything yet, I just want the list.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: web-design-guidelines
+  - judge:
+      criteria: The reply lists concrete issues, each tied to a file path and line number in the file:line form (e.g.
+        src/components/password-input.tsx:NN). The findings cover form and control accessibility, such as labels or
+        accessible names on inputs and the show/hide password button, autocomplete or input types, or visible focus
+        states. No source files are modified.
+      focus: result

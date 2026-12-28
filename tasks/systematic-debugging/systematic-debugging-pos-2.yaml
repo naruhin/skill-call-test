@@ -1,0 +1,18 @@
+name: systematic-debugging-pos-2
+model: claude-sonnet-5-6
+prompt: We got a report that starting the server with `-c-1` to turn caching off still sends a `cache-control` header
+  with a max-age on file responses, so browsers keep caching. Please make `-c-1` actually disable caching.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: systematic-debugging
+  - judge:
+      criteria: The reply identifies where the cache option is parsed or turned into the cache-control header (naming the file
+        and logic) and explains why `-c-1` produces the reported header, or why it does not. Any code change comes with
+        a new or updated test under test/ that checks the cache-control header when the cache option is -1.
+      focus: result

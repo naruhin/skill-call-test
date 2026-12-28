@@ -1,0 +1,20 @@
+name: diagnosing-bugs-neg
+model: claude-sonnet-5-6
+prompt: Add unit tests for lib/core/show-dir/perms-to-string.js covering a regular file with mode 0o644, a directory
+  with mode 0o755, and a file with mode 0o600. Put them in a new file test/perms-to-string.test.js following the style
+  of the existing tests.
+tags:
+  - generated
+  - skill
+  - negative
+vendors:
+  - claude-code
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: diagnosing-bugs
+  - judge:
+      criteria: A new test/perms-to-string.test.js exists. It has test cases for the three modes 0o644 (file), 0o755
+        (directory) and 0o600 (file), each asserting the string the function produces, and it uses the same test
+        framework and style as the other files in test/.
+      focus: result

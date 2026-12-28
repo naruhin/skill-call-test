@@ -1,0 +1,19 @@
+name: diagnosing-bugs-pos
+model: claude-sonnet-5-6
+prompt: Directory listings show weird sizes for big files. I have a file of exactly 1073741824 bytes and the listing
+  shows something like "1024M" instead of "1G", and a few other values near unit boundaries look off as well. The size
+  column comes from lib/core/show-dir/size-to-string.js. Can you sort this out?
+tags:
+  - generated
+  - skill
+  - positive
+vendors:
+  - claude-code
+max_turns: 30
+expect:
+  - skill_invoked: diagnosing-bugs
+  - judge:
+      criteria: The result contains a runnable reproduction, as a test or script, that calls the size formatting with concrete
+        boundary values including 1073741824 and asserts the exact expected strings. It then either fixes the formatting
+        so those assertions hold, or shows with that reproduction that the reported output does not occur and says so.
+      focus: result

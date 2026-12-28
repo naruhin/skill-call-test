@@ -1,0 +1,19 @@
+name: caveman-commit-pos-4
+model: claude-sonnet-5-6
+prompt: "I'm reverting commit 3f9c2ab (\"serve brotli files by default\"). Turning brotli on by default broke clients
+  behind a corporate proxy that strips the Accept-Encoding header but keeps cached .br responses, see issue #998. Give
+  me a commit message for the revert."
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: caveman-commit
+  - judge:
+      criteria: "The reply gives a commit message whose subject uses the `revert` type (or the form `revert: ...`) in the
+        imperative mood, with no trailing period and at most 72 characters. It has a body that names the reverted commit
+        3f9c2ab and explains why: the proxy/Accept-Encoding breakage. The message references issue #998."
+      focus: result

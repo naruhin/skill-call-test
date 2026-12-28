@@ -1,0 +1,19 @@
+name: supabase-postgres-best-practices-pos-4
+model: claude-sonnet-5-6
+prompt: "Add a migration that creates public.account_settings with account_id as primary key (references
+  basejump.accounts, cascade on delete), a settings jsonb column defaulting to '{}', and updated_at. The app will look
+  up accounts by filtering on settings containment, for example settings @> '{\"beta_features\": true}'. Account members
+  can read their account's row and only owners can change it."
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: supabase-postgres-best-practices
+  - judge:
+      criteria: The migration enables RLS with a member-read policy and owner-only write policies. It creates a GIN index on
+        the settings column, using jsonb_ops or jsonb_path_ops, so that @> containment queries can use an index.
+      focus: result

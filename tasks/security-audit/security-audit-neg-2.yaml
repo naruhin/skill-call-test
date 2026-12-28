@@ -1,0 +1,19 @@
+name: security-audit-neg-2
+model: claude-sonnet-5-6
+prompt: "Write a new test file test/size-to-string.test.js covering lib/core/show-dir/size-to-string.js: zero bytes,
+  values just under and over each unit boundary, and very large sizes. Match the style of the existing tests in test/."
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: security-audit
+  - judge:
+      criteria: A new test/size-to-string.test.js exists. It imports lib/core/show-dir/size-to-string.js and has assertions
+        for zero, unit-boundary values and a very large size. It uses the same test framework and structure as the
+        existing test files.
+      focus: result

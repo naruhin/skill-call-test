@@ -1,0 +1,20 @@
+name: codebase-design-pos-4
+model: claude-sonnet-5-6
+prompt: Refactor lib/core/etag.js so etag generation can be unit-tested without touching the filesystem or a live
+  request. Add a new test file test/etag-unit.test.js for it, written in the same style as the existing tests. Keep the
+  existing callers in lib/core working.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: codebase-design
+  - judge:
+      criteria: After the refactor, the etag logic is a function that takes stat-like values (and options) as arguments and
+        returns the etag string, without reading files or writing headers itself. The new test calls that function
+        directly with fabricated inputs and checks the returned values. Existing callers in lib/core are updated to use
+        it.
+      focus: result

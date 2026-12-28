@@ -1,0 +1,20 @@
+name: security-audit-pos-4
+model: claude-sonnet-5-6
+prompt: A coworker asked whether running this http-server on a laptop to preview a folder puts the laptop's files at
+  risk from websites open in the browser or from people on the same wifi. Answer based on what the code in lib/ and
+  bin/http-server actually does by default.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: security-audit
+  - judge:
+      criteria: "The reply addresses both threats using the code's defaults: the default listen address and whether it exposes
+        the server to the local network, and whether a malicious web page could read served content (CORS headers and
+        Host-header/DNS-rebinding protections such as allowed hosts). Each conclusion refers to specific options or
+        code. It ends with concrete safe settings or code changes ranked by importance."
+      focus: result

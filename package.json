@@ -1,0 +1,17 @@
+{
+  "name": "skill-call-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Does Claude Code call a popular skill by itself, and does the skill help? Tasks, scripts and results.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=22.15" },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "called": "node scripts/run.mjs called",
+    "without-start-text": "node scripts/run.mjs without-start-text",
+    "helps": "node scripts/run.mjs helps",
+    "table": "node scripts/table.mjs"
+  },
+  "dependencies": { "@daedalyze/cli": "0.5.0" }
+}

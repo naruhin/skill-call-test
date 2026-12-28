@@ -1,0 +1,21 @@
+name: codebase-design-pos
+model: claude-sonnet-5-6
+prompt: "lib/core/show-dir is split into many little files: size-to-string.js, perms-to-string.js,
+  last-modified-to-string.js, sort-files.js, styles.js, plus index.js. Testing the directory listing currently means
+  spinning up a server and scraping HTML. Restructure show-dir so the listing logic can be tested directly. Then write a
+  short note in lib/core/show-dir/DESIGN.md explaining the new structure and what a test would call."
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: codebase-design
+  - judge:
+      criteria: The design note says which of the existing small show-dir files keep earning their place and which ones only
+        pass work through. For each verdict it gives a reason based on what callers would have to do if that file were
+        removed. The restructure exposes one small entry point that a test can call with plain inputs (file entries or
+        stats, options) and that returns the listing data or HTML without starting an HTTP server.
+      focus: result

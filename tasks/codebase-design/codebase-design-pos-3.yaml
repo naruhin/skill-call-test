@@ -1,0 +1,20 @@
+name: codebase-design-pos-3
+model: claude-sonnet-5-6
+prompt: Look at lib/core/status-handlers.js and how lib/core/index.js uses it. I'm not sure the way it's split up is
+  right. Write lib/core/STATUS-HANDLERS-REVIEW.md with your assessment and the interface you'd give it instead, with a
+  code sketch.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: codebase-design
+  - judge:
+      criteria: The review judges whether status-handlers.js is worth keeping by saying what logic would have to move into or
+        be duplicated in its callers if it were removed. The proposed interface is presented as smaller or simpler for
+        callers than the current one. It spells out what a caller must know beyond the function signatures, such as
+        which response state it expects or whether it ends the response.
+      focus: result

@@ -1,0 +1,22 @@
+name: vercel-react-best-practices-pos-2
+model: claude-sonnet-5-6
+prompt: 'I want a "recently visited pages" feature. Create src/hooks/use-recent-pages.ts. It exposes `recentPages` (an
+  array of `{ path: string; title: string; visitedAt: number }`, newest first, max 8 entries, no duplicate paths) and an
+  `addRecentPage(path, title)` function. The list must survive reloads, so persist it in localStorage under the key
+  `recent-pages`. Also add src/components/recent-pages.tsx, which renders the list as links with the title and a
+  relative time like "5 min ago".'
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: vercel-react-best-practices
+  - judge:
+      criteria: localStorage is read only once, when the state is initialised (for example through a lazy `useState(() =>
+        ...)` initializer), and not on every render. Parsing the stored value is guarded so that malformed or missing
+        data falls back to an empty list instead of throwing. `addRecentPage` dedupes by path, keeps newest first, and
+        caps the list at 8.
+      focus: result

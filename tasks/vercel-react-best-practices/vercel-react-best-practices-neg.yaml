@@ -1,0 +1,18 @@
+name: vercel-react-best-practices-neg
+model: claude-sonnet-5-6
+prompt: "In netlify.toml, add a headers rule so that everything under /assets/* is served with `Cache-Control: public,
+  max-age=31536000, immutable`. Keep all the existing configuration in the file as it is."
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: vercel-react-best-practices
+  - judge:
+      criteria: netlify.toml contains a `[[headers]]` entry for `/assets/*` that sets `Cache-Control` to `public,
+        max-age=31536000, immutable`, and the configuration that was already in the file is still present.
+      focus: result

@@ -1,0 +1,21 @@
+name: supabase-postgres-best-practices-pos-2
+model: claude-sonnet-5-6
+prompt: We need an activity log per account. Write a new migration in supabase/migrations that adds a
+  public.account_activity table with an id, the account_id it belongs to (references basejump.accounts), the user_id who
+  did the action (references auth.users), an action text, an optional details payload, and when it happened. The
+  dashboard will always show the newest 50 entries for one account at a time. Members of the account can read its
+  entries. Nobody can update or delete them through the API.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: supabase-postgres-best-practices
+  - judge:
+      criteria: The migration enables RLS and has a select policy limited to members of the account, with no update or delete
+        policies granting API access. The time column is timestamptz. It creates a composite index that covers both
+        account_id and the timestamp column, in that order, to serve the newest-entries-per-account query.
+      focus: result

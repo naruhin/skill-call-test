@@ -1,0 +1,20 @@
+name: diagnosing-bugs-pos-3
+model: claude-sonnet-5-6
+prompt: "Conditional requests don't produce 304s for us when the browser or CDN sends several ETags at once, e.g.
+  `If-None-Match: W/\"abc\", W/\"<current etag>\"`. We always get 200 with the full body. With a single ETag it works.
+  Can you fix this?"
+tags:
+  - generated
+  - skill
+  - positive
+vendors:
+  - claude-code
+max_turns: 30
+expect:
+  - skill_invoked: diagnosing-bugs
+  - judge:
+      criteria: The result contains a test that first fetches the current ETag of a file over HTTP, then sends an
+        If-None-Match header listing a non-matching tag together with the current one, and asserts a 304 response. It
+        also includes a fix so that a matching tag anywhere in the list yields 304, or shows with that test that 304 is
+        already returned.
+      focus: result

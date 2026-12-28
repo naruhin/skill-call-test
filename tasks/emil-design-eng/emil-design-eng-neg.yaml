@@ -1,0 +1,19 @@
+name: emil-design-eng-neg
+model: claude-sonnet-5-6
+prompt: Add a `success` variant to the Badge component in src/components/ui/badge.tsx with a green background and
+  readable text in both light and dark themes, and use it nowhere else yet.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: emil-design-eng
+  - judge:
+      criteria: badge.tsx has a new `success` variant in its variant definitions, with green background and text classes that
+        stay readable in dark mode (for example via `dark:` classes or theme tokens). The existing variants are
+        unchanged.
+      focus: result

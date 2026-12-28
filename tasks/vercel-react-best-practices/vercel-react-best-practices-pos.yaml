@@ -1,0 +1,21 @@
+name: vercel-react-best-practices-pos
+model: claude-sonnet-5-6
+prompt: Add a "back to top" button to the app. Create a hook in src/hooks/use-show-back-to-top.ts that returns true once
+  the window has been scrolled more than 400px down and false otherwise. Then create src/components/back-to-top.tsx. It
+  should render a small fixed button in the bottom-right corner, using the Button from src/components/ui/button.tsx,
+  only when the hook returns true. Clicking it scrolls smoothly to the top. Don't wire it into any layout yet, just the
+  two files.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: vercel-react-best-practices
+  - judge:
+      criteria: "The scroll listener is registered as passive (`{ passive: true }`) and removed on unmount. The hook keeps
+        only the boolean in React state and does not store the raw scroll offset, so a scroll only causes a re-render
+        when the visibility changes."
+      focus: result

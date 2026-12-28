@@ -1,0 +1,20 @@
+name: supabase-postgres-best-practices-pos
+model: claude-sonnet-5-6
+prompt: "Add a new migration under supabase/migrations that creates a public.projects table owned by Basejump accounts.
+  Use these columns: id, account_id (references basejump.accounts), name, description, created_at and updated_at. Any
+  member of the owning account can select, insert and update projects. Only account owners can delete them. Follow the
+  patterns already used in the existing basejump migrations."
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: supabase-postgres-best-practices
+  - judge:
+      criteria: The migration creates public.projects with a foreign key from account_id to basejump.accounts. It enables row
+        level security and defines policies for select, insert, update and delete that match the stated member/owner
+        rules. It creates an index whose leading column is account_id.
+      focus: result

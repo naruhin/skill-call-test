@@ -1,0 +1,18 @@
+name: caveman-commit-pos-3
+model: claude-sonnet-5-6
+prompt: "Write the commit message for this: I added test/range.test.js cases that check a Range request past the end of
+  the file returns 416 with a Content-Range: bytes */<size> header."
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: caveman-commit
+  - judge:
+      criteria: 'The reply gives a commit message whose subject uses the `test` type in the form `test(<optional scope>):
+        <summary>`. The summary is in the imperative mood, has no trailing period and is at most 72 characters. The
+        message contains no AI attribution such as "Generated with Claude Code" or an AI Co-authored-by trailer.'
+      focus: result

@@ -1,0 +1,19 @@
+name: brainstorming-pos-4
+model: claude-sonnet-5-6
+prompt: I want people on my LAN to be able to upload files into the folder http-server is serving, not just download
+  them. Add an upload feature.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: brainstorming
+  - judge:
+      criteria: "The result points out that uploads let anyone who can reach the server write files into the served folder. It
+        proposes or asks about guards against that: an opt-in switch that is off by default and/or access control,
+        keeping written paths inside the served root (no path traversal), and what happens when an uploaded file has the
+        same name as an existing one."
+      focus: result

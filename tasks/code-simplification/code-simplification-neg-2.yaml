@@ -1,0 +1,20 @@
+name: code-simplification-neg-2
+model: claude-sonnet-5-6
+prompt: Add a new CLI option --referrer-policy <value> to http-server. When it is given, every response should include a
+  Referrer-Policy header with that value. When it is not given, no such header is sent. Document the option in README.md
+  and doc/http-server.1.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: code-simplification
+  - judge:
+      criteria: bin/http-server accepts --referrer-policy and passes the value through. The server sets a Referrer-Policy
+        header with that value on responses only when the option is given. The option is documented in both README.md
+        and doc/http-server.1.
+      focus: result

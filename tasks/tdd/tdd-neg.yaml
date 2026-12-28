@@ -1,0 +1,18 @@
+name: tdd-neg
+model: claude-sonnet-5-6
+prompt: Explain how lib/core/etag.js computes ETags. What inputs does it use, and when would two different files end up
+  with the same ETag? No code changes, just an explanation.
+tags:
+  - generated
+  - skill
+  - negative
+vendors:
+  - claude-code
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: tdd
+  - judge:
+      criteria: The reply describes which file attributes the ETag is built from, based on the actual contents of
+        lib/core/etag.js. It explains the conditions under which two files could share an ETag. No files are modified.
+      focus: result

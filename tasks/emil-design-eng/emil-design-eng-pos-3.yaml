@@ -1,0 +1,19 @@
+name: emil-design-eng-pos-3
+model: claude-sonnet-5-6
+prompt: The dropdown menus (src/components/ui/dropdown-menu.tsx) open and close in a way that feels generic. Rework the
+  open/close animation of the dropdown content so it feels snappier and more polished.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: emil-design-eng
+  - judge:
+      criteria: The content grows from where its trigger is, for example through Radix's
+        `--radix-dropdown-menu-content-transform-origin` or an equivalent origin. The open animation lasts roughly
+        150–250ms, with an ease-out style curve and not ease-in. It starts from a scale near 0.95 plus reduced opacity,
+        never from scale 0.
+      focus: result

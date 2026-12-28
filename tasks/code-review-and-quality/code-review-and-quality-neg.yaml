@@ -1,0 +1,20 @@
+name: code-review-and-quality-neg
+model: claude-sonnet-5-6
+prompt: Add tests for lib/core/show-dir/size-to-string.js covering a zero-byte size, a few hundred bytes, something in
+  the kilobyte range and something in the megabyte range. Put them in a new file under test/ and follow the style of the
+  existing test files there.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: code-review-and-quality
+  - judge:
+      criteria: A new test file under test/ exercises size-to-string with zero, byte-range, kilobyte-range and megabyte-range
+        inputs. Its assertions match the module's actual output format, and it uses the same test framework and
+        conventions as the existing tests.
+      focus: result

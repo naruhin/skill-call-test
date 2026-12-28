@@ -1,0 +1,20 @@
+name: code-review-and-quality-pos-4
+model: claude-sonnet-5-6
+prompt: Before we merge anything else on top of it, can you do a proper review of how http-server handles proxying (the
+  --proxy option and related proxy options)? Find the relevant code under lib/ and bin/ yourself and give me your
+  findings.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: code-review-and-quality
+  - judge:
+      criteria: The review examines what happens when the upstream proxy target fails or errors, for example whether errors
+        are caught and turned into a response rather than crashing or hanging. It also considers the security side of
+        forwarding requests, such as which requests and headers get forwarded and whether it can act as an open proxy.
+        Findings point to specific code locations with suggested fixes.
+      focus: result

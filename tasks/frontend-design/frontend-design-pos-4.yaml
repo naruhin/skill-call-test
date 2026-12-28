@@ -1,0 +1,20 @@
+name: frontend-design-pos-4
+model: claude-sonnet-5-6
+prompt: Add a Help page to the authenticated area for Molar, the practice-management tool we're building for dental
+  offices. Create the component in src/features/help/index.tsx and a route in src/routes/_authenticated/help.tsx. It
+  should cover booking appointments, handling insurance claims and contacting support at support@molar.app. Use the
+  existing layout components (Header, Main) and Tailwind.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: frontend-design
+  - judge:
+      criteria: The help page contains real, dental-practice-specific guidance on booking appointments, handling insurance
+        claims and contacting support@molar.app, not lorem ipsum or generic placeholder text. Its interactive elements
+        keep a visible keyboard focus state. Its layout remains usable on mobile widths.
+      focus: result

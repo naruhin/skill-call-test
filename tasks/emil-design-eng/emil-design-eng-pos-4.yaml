@@ -1,0 +1,19 @@
+name: emil-design-eng-pos-4
+model: claude-sonnet-5-6
+prompt: In the sidebar, the collapsible nav groups in src/components/layout/nav-group.tsx just snap open and shut.
+  Animate the expand and collapse of the sub-items, and rotate the chevron along with it.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: emil-design-eng
+  - judge:
+      criteria: The expand/collapse animates the content height using the measured Radix collapsible height (e.g.
+        `--radix-collapsible-content-height`) or an equivalent measured value, not a fixed max-height. Both the height
+        animation and the chevron rotation use a named easing with a duration under about 300ms. Under
+        prefers-reduced-motion the motion is removed or reduced.
+      focus: result

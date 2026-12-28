@@ -1,0 +1,20 @@
+name: diagnosing-bugs-neg-2
+model: claude-sonnet-5-6
+prompt: "Explain how the options passed to the core static handler are normalised in lib/core/opts.js: which options
+  exist, what their defaults are, and how aliases from lib/core/aliases.json map onto them. Answer in the reply; don't
+  change any files."
+tags:
+  - generated
+  - skill
+  - negative
+vendors:
+  - claude-code
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: diagnosing-bugs
+  - judge:
+      criteria: The reply describes the options handled in lib/core/opts.js with their defaults, and explains how the alias
+        names in lib/core/aliases.json map onto canonical option names, using concrete examples. No repository files are
+        changed.
+      focus: result

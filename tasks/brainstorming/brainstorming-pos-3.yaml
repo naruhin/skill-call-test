@@ -1,0 +1,19 @@
+name: brainstorming-pos-3
+model: claude-sonnet-5-6
+prompt: Typing out long http-server command lines every time is annoying. I want it to read its settings from a config
+  file instead. Please add that.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: brainstorming
+  - judge:
+      criteria: "The result settles, or puts to the developer as a concrete proposal, three things: where the config file is
+        looked up or how it is pointed to, which file format it uses, and which value wins when the same setting is in
+        the config file and on the command line. It connects this to how options are parsed and defaulted today
+        (bin/http-server and/or lib/core/opts.js)."
+      focus: result

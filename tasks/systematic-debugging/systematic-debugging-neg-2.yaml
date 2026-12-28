@@ -1,0 +1,20 @@
+name: systematic-debugging-neg-2
+model: claude-sonnet-5-6
+prompt: The man page in doc/http-server.1 is missing the `--cors` option. Add an entry for it in the same style as the
+  other options, describing that it enables CORS via the Access-Control-Allow-Origin header and optionally takes a
+  comma-separated list of extra allowed headers.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: systematic-debugging
+  - judge:
+      criteria: doc/http-server.1 contains a new `--cors` entry in the same roff formatting as the other options, saying that
+        it enables CORS through the Access-Control-Allow-Origin header and accepts an optional comma-separated list of
+        extra headers.
+      focus: result

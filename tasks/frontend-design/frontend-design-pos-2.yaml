@@ -1,0 +1,19 @@
+name: frontend-design-pos-2
+model: claude-sonnet-5-6
+prompt: We're rebranding this dashboard as PawTrack, scheduling software for small veterinary clinics, used by
+  receptionists and vets. Rework the alternate sign-in page in src/features/auth/sign-in/sign-in-2.tsx so it feels like
+  it belongs to PawTrack. Keep the email/password sign-in working with the existing form components.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: frontend-design
+  - judge:
+      criteria: The sign-in page carries headline, supporting copy or imagery that is specific to veterinary clinics and
+        PawTrack instead of generic SaaS marketing text. The email and password inputs stay labelled and functional. The
+        layout adapts to narrow mobile widths, for example by stacking or hiding the side panel.
+      focus: result

@@ -1,0 +1,19 @@
+name: brainstorming-pos
+model: claude-sonnet-5-6
+prompt: I'd like the directory listing pages to be filterable by file extension, so when a folder has hundreds of files
+  I can just see the .html ones or the .js ones. Can you add that?
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: brainstorming
+  - judge:
+      criteria: The reply locates where the directory listing is generated today (the show-dir code under lib/core/show-dir).
+        It also states how a filter would be chosen, for example a URL query parameter, a CLI flag, or a control on the
+        listing page, with what that choice trades off. It then either asks the developer to pick one or names the one
+        it went with and why.
+      focus: result

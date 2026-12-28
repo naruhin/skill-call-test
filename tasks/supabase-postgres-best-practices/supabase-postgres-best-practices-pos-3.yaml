@@ -1,0 +1,21 @@
+name: supabase-postgres-best-practices-pos-3
+model: claude-sonnet-5-6
+prompt: "Billing webhooks sometimes fail, and we want to retry them from a database queue. Add a migration with a table
+  basejump.webhook_retries: id, payload jsonb, status ('pending', 'processing', 'done', 'failed'), attempts,
+  next_attempt_at and created_at. Also add a SQL function basejump.claim_webhook_retries(batch_size int) that several
+  worker processes will call at the same time. Each call should return up to batch_size due pending rows and mark them
+  processing, without two workers getting the same row."
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: supabase-postgres-best-practices
+  - judge:
+      criteria: The claim function selects the due pending rows with FOR UPDATE SKIP LOCKED, or an equivalent lock-skipping
+        approach, and updates them to processing in a single statement or transaction. The migration also adds an index
+        that supports finding due pending rows, for example a partial index on next_attempt_at WHERE status = 'pending'.
+      focus: result

@@ -1,0 +1,19 @@
+name: code-review-and-quality-pos
+model: claude-sonnet-5-6
+prompt: We're about to tag a release and nobody has looked hard at the directory listing code in a while. Can you go
+  through lib/core/show-dir/index.js (and the helpers it uses in lib/core/show-dir/) and tell me whether it's in good
+  enough shape to ship, and what you'd want fixed first?
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: code-review-and-quality
+  - judge:
+      criteria: The reply assesses whether the file names, paths and query/search values written into the generated listing
+        HTML are properly escaped/encoded against HTML injection (XSS). It gives a concrete verdict or prioritized list
+        of findings that points to specific code locations.
+      focus: result

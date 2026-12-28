@@ -1,0 +1,19 @@
+name: tdd-pos-2
+model: claude-sonnet-5-6
+prompt: Let's do red-green-refactor. Make http-server serve files ending in `.webmanifest` with the Content-Type
+  `application/manifest+json`. Add a small fixture file under test/public for it and a new test file in test/.
+tags:
+  - generated
+  - skill
+  - positive
+vendors:
+  - claude-code
+max_turns: 30
+expect:
+  - skill_invoked: tdd
+  - judge:
+      criteria: A new fixture `.webmanifest` file exists under test/public. A new test requests that file over HTTP from a
+        running server and asserts that the Content-Type equals or starts with the hard-coded string
+        `application/manifest+json`. The expected value is a literal, not a result read back from the same mime lookup
+        the code uses. Code or config is changed so that the server would produce that header.
+      focus: result

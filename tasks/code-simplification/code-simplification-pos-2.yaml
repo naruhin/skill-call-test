@@ -1,0 +1,17 @@
+name: code-simplification-pos-2
+model: claude-sonnet-5-6
+prompt: Please tidy up lib/core/opts.js. It's grown messy over time and I'd like it to be easier to read and to extend later.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: code-simplification
+  - judge:
+      criteria: "opts.js is rewritten more readably, and every option name, alias and default value it recognized before is
+        still recognized with the same resulting value: no option is dropped, renamed or given a new default. It still
+        uses CommonJS exports with the same exported shape. No test files are modified."
+      focus: result

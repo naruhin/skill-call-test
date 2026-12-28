@@ -1,0 +1,21 @@
+name: caveman-commit-pos
+model: claude-sonnet-5-6
+prompt: "I'm about to commit a change to lib/core/index.js. Requests whose decoded pathname contains a null byte (%00)
+  now get a 400 response before any filesystem lookup. Before, a path like /a.txt%00../../etc/passwd reached fs.stat,
+  and on some setups that leaked information about files outside the served root. Reported in issue #1042. Can you write
+  the commit message for it?"
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: caveman-commit
+  - judge:
+      criteria: "The reply gives a commit message whose subject line has the form `fix(<optional scope>): <summary>`. The
+        summary is in the imperative mood, has no trailing period and is at most 72 characters. The subject is followed
+        by a body that explains the security reason: null-byte paths could expose information about files outside the
+        root. The message references issue #1042, for example with `Closes #1042`."
+      focus: result

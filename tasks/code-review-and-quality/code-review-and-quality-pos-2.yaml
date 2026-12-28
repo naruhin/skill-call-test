@@ -1,0 +1,32 @@
+name: code-review-and-quality-pos-2
+model: claude-sonnet-5-6
+prompt: |-
+  A contributor sent this patch to let users force a download filename via a query param. Is it OK to merge?
+
+  ```diff
+  --- a/lib/core/index.js
+  +++ b/lib/core/index.js
+  @@ function serve(stat) {
+     res.setHeader('content-type', contentType);
+  +  const dl = parsed.query && parsed.query.download;
+  +  if (dl) {
+  +    res.setHeader('content-disposition', 'attachment; filename="' + dl + '"');
+  +  }
+     res.setHeader('content-length', stat.size);
+  ```
+
+  That's the whole change.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: code-review-and-quality
+  - judge:
+      criteria: The review flags that the unsanitized `download` query value goes straight into the Content-Disposition header
+        (quote/CRLF/header-injection or filename-spoofing risk) and proposes validation or encoding as the fix. It also
+        notes that the patch comes with no test covering the new behavior.
+      focus: result

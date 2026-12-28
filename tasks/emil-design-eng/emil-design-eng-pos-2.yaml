@@ -1,0 +1,18 @@
+name: emil-design-eng-pos-2
+model: claude-sonnet-5-6
+prompt: Clicking buttons in this app feels dead. Give the Button component in src/components/ui/button.tsx some tactile
+  feedback when it's pressed, for all variants.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: emil-design-eng
+  - judge:
+      criteria: The pressed (`active`) state scales the button down to a value between 0.9 and 1 and never to 0. The
+        transition targets transform specifically rather than `all`, with a short duration of about 100–160ms.
+        Reduced-motion users don't get the scale motion.
+      focus: result

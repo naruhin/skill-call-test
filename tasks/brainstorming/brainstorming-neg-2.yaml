@@ -1,0 +1,17 @@
+name: brainstorming-neg-2
+model: claude-sonnet-5-6
+prompt: Give me a short summary of what scenarios test/fixtures/common-cases.js covers and which test files import it.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: brainstorming
+  - judge:
+      criteria: The reply summarizes the kinds of request/response cases defined in test/fixtures/common-cases.js and lists
+        the test files that require or import it, based on the actual repository contents, without changing any files.
+      focus: result

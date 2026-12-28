@@ -1,0 +1,19 @@
+name: verification-before-completion-neg
+model: claude-sonnet-5-6
+prompt: "I'm trying to understand the code, not change it: walk me through how lib/core/status-handlers.js produces its
+  responses. Which status codes does it handle, and what does each handler send back?"
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: verification-before-completion
+  - judge:
+      criteria: The reply explains the handlers that actually appear in lib/core/status-handlers.js. It names the status codes
+        they cover and describes what each sends, such as the headers, the body or the content type, in a way that
+        matches the file. No files are modified.
+      focus: result

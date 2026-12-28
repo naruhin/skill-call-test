@@ -1,0 +1,19 @@
+name: domain-modeling-pos
+model: claude-sonnet-5-6
+prompt: "New contributors keep asking what our core terms mean: \"show-dir\", \"default extension\", \"aliases\",
+  \"magic\" precompressed files (.gz/.br next to the original), \"proxy\" (forwarding requests we can't serve to another
+  URL), and \"autoIndex\". Write these down for the project in a glossary file, one definition per term."
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: domain-modeling
+  - judge:
+      criteria: A GLOSSARY.md file exists at the repository root and defines the listed terms. The definitions describe what
+        each concept means for someone using the server. They contain no source file paths, no function or variable
+        names, and no code snippets.
+      focus: result

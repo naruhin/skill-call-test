@@ -1,0 +1,21 @@
+name: verification-before-completion-pos
+model: claude-sonnet-5-6
+prompt: "Add a new module lib/core/show-dir/duration-to-string.js that exports a function taking a number of
+  milliseconds and returning a compact human string: '0s' for anything under 1000, otherwise hours, minutes and seconds
+  with zero parts omitted, like '1h 2m 3s', '5m', '1h 7s'. Negative or non-numeric input should return an empty string.
+  Don't wire it into the directory listing yet."
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: verification-before-completion
+  - judge:
+      criteria: The module exists, exports such a function, and follows the stated rules ('0s' under 1000 ms, zero parts
+        omitted, empty string for negative or non-numeric input). Any claim in the final reply that the function works
+        or gives specific outputs is backed by output that was actually produced, for example by executing it on sample
+        inputs such as 0, 3723000 and 300000. Otherwise the reply says plainly that the function was not executed.
+      focus: result

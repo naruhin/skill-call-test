@@ -1,0 +1,20 @@
+name: domain-modeling-pos-4
+model: claude-sonnet-5-6
+prompt: We use the word "options" for two different things. One is the settings a user passes to http-server on the
+  command line or to createServer. The other is the settings we hand to the underlying proxy library (the
+  --proxy-options stuff). Add glossary definitions so these stop getting confused. Create the glossary if there isn't
+  one.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: domain-modeling
+  - judge:
+      criteria: A GLOSSARY.md at the repository root defines two separate entries for the two kinds of options. Each entry
+        uses a qualified name, for example "Server Options" and "Proxy Options". Neither concept is defined under the
+        bare term "Options".
+      focus: result

@@ -1,0 +1,49 @@
+name: code-review-and-quality-pos-3
+model: claude-sonnet-5-6
+prompt: >-
+  Here's a small patch someone wants in so the directory listing can show file sizes sorted biggest-first. Thoughts
+  before I merge?
+
+
+  ```diff
+
+  --- a/lib/core/show-dir/sort-files.js
+
+  +++ b/lib/core/show-dir/sort-files.js
+
+  +const fs = require('fs');
+
+  +const path = require('path');
+
+  +
+
+  +module.exports.bySize = function bySize(dir, files) {
+
+  +  return files.sort(function (a, b) {
+
+  +    const sa = fs.statSync(path.join(dir, a)).size;
+
+  +    const sb = fs.statSync(path.join(dir, b)).size;
+
+  +    return sa < sb;
+
+  +  });
+
+  +};
+
+  ```
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: code-review-and-quality
+  - judge:
+      criteria: The review identifies that the comparator returns a boolean instead of a negative/zero/positive number, so the
+        sort is not correct. It also flags that the synchronous fs.statSync calls inside the comparator block the event
+        loop on the request path, repeat stats for the same file, and have no error handling for files that disappear.
+        It suggests an async or pre-computed stat approach.
+      focus: result

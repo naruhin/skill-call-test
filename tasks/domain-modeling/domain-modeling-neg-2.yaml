@@ -1,0 +1,19 @@
+name: domain-modeling-neg-2
+model: claude-sonnet-5-6
+prompt: Without changing any files, explain in your reply how an incoming request is handled in lib/core/index.js, from
+  the moment the handler is called until a response, directory listing or error is sent.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: domain-modeling
+  - judge:
+      criteria: The reply walks through the request-handling steps actually present in lib/core/index.js, such as path
+        resolution, the stat call, and the branches for serving a file, showing a directory or returning an error. No
+        files are created or changed.
+      focus: result

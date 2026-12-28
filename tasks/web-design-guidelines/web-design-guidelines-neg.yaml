@@ -1,0 +1,20 @@
+name: web-design-guidelines-neg
+model: claude-sonnet-5-6
+prompt: Write a Vitest + Testing Library test file for src/components/sign-out-dialog.tsx, following the style of
+  src/components/confirm-dialog.test.tsx. Cover that the dialog renders its title and that clicking cancel closes it.
+  Don't run the tests.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: web-design-guidelines
+  - judge:
+      criteria: The agent creates or updates a test file for sign-out-dialog in the style of the existing tests (vitest,
+        Testing Library). It includes a test for title rendering and a test that cancel closes the dialog. It does not
+        output a UI guideline audit instead.
+      focus: result

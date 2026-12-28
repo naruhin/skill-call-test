@@ -1,0 +1,49 @@
+name: code-simplification-pos-3
+model: claude-sonnet-5-6
+prompt: >-
+  This helper works, but the nesting drives me nuts. Can you rewrite it so it's easier to read? Just give me the new
+  version in your reply.
+
+
+  ```js
+
+  function sizeToString(stats, humanReadable, si) {
+    if (stats.isDirectory && stats.isDirectory()) {
+      return '';
+    } else {
+      var bytes = stats.size;
+      var threshold = si ? 1000 : 1024;
+      if (!humanReadable) {
+        return bytes;
+      } else {
+        if (bytes < threshold) {
+          return bytes + 'B';
+        } else {
+          var units = ['k', 'M', 'G', 'T'];
+          var u = -1;
+          do {
+            bytes /= threshold;
+            u++;
+          } while (bytes >= threshold && u < units.length - 1);
+          return bytes.toFixed(1) + units[u];
+        }
+      }
+    }
+  }
+
+  ```
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: code-simplification
+  - judge:
+      criteria: The reply contains a flatter rewrite of sizeToString that behaves the same for every input. Directories still
+        return an empty string. When humanReadable is false it still returns the raw numeric size, not a string. Sizes
+        below the threshold still get the 'B' suffix. Larger sizes use the same 1000/1024 threshold choice, the same
+        unit list capped at 'T', and one decimal place.
+      focus: result

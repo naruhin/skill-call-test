@@ -1,0 +1,19 @@
+name: tdd-pos-3
+model: claude-sonnet-5-6
+prompt: Can you write integration tests for basic auth in http-server, meaning the username/password options? Put them
+  in a new file test/basic-auth.test.js and follow the style of the existing tap tests.
+tags:
+  - generated
+  - skill
+  - positive
+vendors:
+  - claude-code
+max_turns: 30
+expect:
+  - skill_invoked: tdd
+  - judge:
+      criteria: test/basic-auth.test.js starts a server with username and password set through the public server API or CLI,
+        and sends real HTTP requests to it. It asserts a 401 status, a literal number, when no credentials are sent and
+        when wrong credentials are sent, and asserts a successful status when the correct credentials are sent. None of
+        these checks are made by importing or stubbing internal modules.
+      focus: result

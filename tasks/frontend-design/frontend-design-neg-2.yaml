@@ -1,0 +1,20 @@
+name: frontend-design-neg-2
+model: claude-sonnet-5-6
+prompt: In src/components/layout/data/sidebar-data.ts, add a sidebar navigation item titled "Help Center" that links to
+  /help. Put it in the same group as the settings-related items, using a lucide-react icon such as HelpCircle. Follow
+  the shape of the existing entries.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: frontend-design
+  - judge:
+      criteria: sidebar-data.ts contains a new navigation item titled "Help Center" with url /help and a lucide-react icon.
+        The item matches the structure of the neighbouring entries and sits in the group that holds the settings-related
+        items.
+      focus: result

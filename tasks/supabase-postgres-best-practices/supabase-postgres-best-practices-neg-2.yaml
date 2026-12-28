@@ -1,0 +1,19 @@
+name: supabase-postgres-best-practices-neg-2
+model: claude-sonnet-5-6
+prompt: "Add a section to README.md titled 'Configuring edge function environment variables'. It should explain copying
+  supabase/functions/.env.example to supabase/functions/.env and filling in the values. It should also show the command
+  to serve functions locally with that env file: supabase functions serve --env-file supabase/functions/.env."
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: supabase-postgres-best-practices
+  - judge:
+      criteria: README.md contains a new section with that title. The section explains copying .env.example to .env in
+        supabase/functions and includes the given supabase functions serve --env-file command.
+      focus: result

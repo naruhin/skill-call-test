@@ -1,0 +1,18 @@
+name: brainstorming-pos-2
+model: claude-sonnet-5-6
+prompt: Add rate limiting to http-server so one client can't hammer it with requests.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: brainstorming
+  - judge:
+      criteria: "The result makes these points explicit, whether as proposals or as questions: how a client is identified (for
+        example by IP address, and what happens behind a proxy where every request comes from the same address), what a
+        limited client receives (such as a 429 status), and whether limiting is on by default or turned on with an
+        option, with the limit values it would use."
+      focus: result

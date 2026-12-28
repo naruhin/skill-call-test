@@ -1,0 +1,19 @@
+name: brainstorming-neg
+model: claude-sonnet-5-6
+prompt: Can you explain what lib/core/opts.js does? Walk me through how each option it handles ends up being used
+  elsewhere in lib/core.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: brainstorming
+  - judge:
+      criteria: The reply describes, based on the actual contents of lib/core/opts.js, the options it handles and how they are
+        defaulted or normalized. For the main ones it says where in lib/core they are used. It does not modify any
+        repository files.
+      focus: result

@@ -1,0 +1,20 @@
+name: frontend-design-pos
+model: claude-sonnet-5-6
+prompt: Our admin panel is the internal tool for Northwind Freight, a regional trucking and logistics company.
+  Dispatchers use it all day. Redesign the 404 page in src/features/errors/not-found-error.tsx. Right now it looks like
+  every other admin template's 404. Keep it in React + Tailwind with the existing ui components, and make sure there's
+  still a way back to the dashboard.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: frontend-design
+  - judge:
+      criteria: The redesigned 404 page uses copy or a visual motif that is specific to freight and logistics (for example
+        lost shipments, routes or dispatch) rather than generic "page not found" filler. It still contains a working
+        link or button back to the dashboard. Any animation it adds is disabled or reduced under prefers-reduced-motion.
+      focus: result

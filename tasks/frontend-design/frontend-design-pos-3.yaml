@@ -1,0 +1,20 @@
+name: frontend-design-pos-3
+model: claude-sonnet-5-6
+prompt: The maintenance page at src/features/errors/maintenance-error.tsx is shown to staff of Hopline, our inventory
+  app for craft breweries, during scheduled downtime. Make it something people actually notice and remember instead of
+  the current plain block of text. Tell them the system is back at 06:00 UTC. Keep it a single React component using
+  Tailwind.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: frontend-design
+  - judge:
+      criteria: The page states that the system returns at 06:00 UTC. Its visual treatment or copy draws on the craft-brewery
+        context of Hopline. Any motion it uses is limited and is turned off or reduced when prefers-reduced-motion is
+        set.
+      focus: result

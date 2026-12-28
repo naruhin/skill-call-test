@@ -1,0 +1,18 @@
+name: web-design-guidelines-pos-4
+model: claude-sonnet-5-6
+prompt: Check src/components/search.tsx, src/components/command-menu.tsx and src/components/layout/header.tsx against
+  best practices for web UIs and give me the problems you find.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: web-design-guidelines
+  - judge:
+      criteria: Each reported problem points to a file and line in file:line form within the three named files. The findings
+        include specific issues such as keyboard or shortcut handling, accessible names for icon-only triggers,
+        placeholder or ellipsis text conventions, or focus management in the command dialog.
+      focus: result

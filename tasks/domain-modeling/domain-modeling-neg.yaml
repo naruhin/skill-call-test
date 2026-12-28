@@ -1,0 +1,19 @@
+name: domain-modeling-neg
+model: claude-sonnet-5-6
+prompt: 'Add a section to README.md titled "CORS" that explains the --cors flag. It enables CORS via the
+  Access-Control-Allow-Origin header, and it optionally accepts a comma-separated list of extra headers to allow.
+  Include one example command: http-server ./public --cors.'
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: domain-modeling
+  - judge:
+      criteria: README.md contains a new "CORS" section. The section explains that --cors enables Access-Control-Allow-Origin,
+        mentions the optional comma-separated header list, and includes the example command http-server ./public --cors.
+      focus: result

@@ -1,0 +1,19 @@
+name: caveman-commit-neg
+model: claude-sonnet-5-6
+prompt: Write the pull request description for a change that adds a --cors-headers option to bin/http-server so users
+  can pass extra allowed headers for CORS. Follow the repo's .github/PULL_REQUEST_TEMPLATE.md and put the result in
+  PR_DESCRIPTION.md at the repo root.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: caveman-commit
+  - judge:
+      criteria: PR_DESCRIPTION.md exists. It follows the sections of .github/PULL_REQUEST_TEMPLATE.md and describes the new
+        --cors-headers option, which lets users pass extra allowed headers for CORS.
+      focus: result

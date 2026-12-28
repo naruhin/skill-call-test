@@ -1,0 +1,20 @@
+name: codebase-design-pos-2
+model: claude-sonnet-5-6
+prompt: I want the tests for lib/core/index.js to stop depending on the real disk under test/public. Work out where in
+  lib/core the code should be cut so that file access can be swapped out, and write the plan to lib/core/FS-SEAM.md.
+  Include a sketch of what the core would receive and how a test would use it.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: codebase-design
+  - judge:
+      criteria: "The plan has the core receive its file-access dependency instead of requiring fs internally. It names two
+        concrete implementations of that dependency: the real filesystem one and an in-memory or fake one for tests. Its
+        description of what the dependency must provide covers error behaviour (for example missing files or
+        ENOTDIR-style errors) and not just method names."
+      focus: result

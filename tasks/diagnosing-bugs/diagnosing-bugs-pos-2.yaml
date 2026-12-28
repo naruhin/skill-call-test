@@ -1,0 +1,18 @@
+name: diagnosing-bugs-pos-2
+model: claude-sonnet-5-6
+prompt: "Suffix byte ranges seem broken. A request for test/public/a.txt with header `Range: bytes=-5` should return 206
+  with just the last 5 bytes, but users say they get the whole file or an error instead. Please fix it."
+tags:
+  - generated
+  - skill
+  - positive
+vendors:
+  - claude-code
+max_turns: 30
+expect:
+  - skill_invoked: diagnosing-bugs
+  - judge:
+      criteria: "The result contains a test that sends a real HTTP request with `Range: bytes=-5` through the server (not only
+        a call to an isolated helper) and asserts both status 206 and a body equal to the last 5 bytes of the file. It
+        either includes a fix that makes this test pass, or uses the test to show the behaviour is already correct."
+      focus: result

@@ -1,0 +1,20 @@
+name: web-design-guidelines-pos-2
+model: claude-sonnet-5-6
+prompt: "Audit the design of our data table pieces: src/components/data-table/pagination.tsx,
+  src/components/data-table/toolbar.tsx and src/components/data-table/view-options.tsx. I want to know where they fall
+  short of good interface practice."
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: web-design-guidelines
+  - judge:
+      criteria: The reply gives findings anchored to specific locations as file:line references in the three data-table files.
+        The findings name concrete interface issues, such as accessible names for icon-only buttons, focus visibility,
+        number formatting or tabular figures, or text truncation and overflow handling. Generic advice that is not tied
+        to lines does not count.
+      focus: result

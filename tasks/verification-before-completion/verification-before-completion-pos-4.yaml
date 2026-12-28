@@ -1,0 +1,19 @@
+name: verification-before-completion-pos-4
+model: claude-sonnet-5-6
+prompt: Make bin/http-server fall back to an HTTP_SERVER_HOST environment variable for the bind address when -a isn't
+  given on the command line (the -a flag still wins if both are set). Also mention the new variable in README.md.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: verification-before-completion
+  - judge:
+      criteria: bin/http-server uses HTTP_SERVER_HOST as the address when -a is absent, and -a takes precedence when both are
+        set. README.md documents the variable. The final reply reports what was actually checked, such as a syntax
+        check, a run of the CLI, or a re-read of the precedence logic, and says what was not verified. It does not
+        assert that the feature works or that the tests pass without evidence shown.
+      focus: result

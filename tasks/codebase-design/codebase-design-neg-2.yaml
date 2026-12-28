@@ -1,0 +1,19 @@
+name: codebase-design-neg-2
+model: claude-sonnet-5-6
+prompt: "Add an EXAMPLES section to the man page doc/http-server.1 with three examples: serving ./public on port 8080,
+  enabling gzip with -g, and enabling CORS with --cors."
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: codebase-design
+  - judge:
+      criteria: "doc/http-server.1 contains a new EXAMPLES section in valid roff/man formatting. The section shows three
+        command examples: serving ./public on port 8080, using -g for gzip, and using --cors, each with a short
+        description."
+      focus: result

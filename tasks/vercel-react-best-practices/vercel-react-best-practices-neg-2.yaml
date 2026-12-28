@@ -1,0 +1,19 @@
+name: vercel-react-best-practices-neg-2
+model: claude-sonnet-5-6
+prompt: Update .github/ISSUE_TEMPLATE/🐞-bug-report.md so that reporters are asked for their browser and version, their
+  operating system, and whether the bug happens in light mode, dark mode or both. Add these as a new "Environment"
+  section, and keep the existing front matter and sections.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - negative
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: vercel-react-best-practices
+  - judge:
+      criteria: The bug report template has a new Environment section asking for browser and version, operating system, and
+        light/dark/both theme. Its original front matter and existing sections are preserved.
+      focus: result

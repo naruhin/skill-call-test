@@ -1,0 +1,18 @@
+name: systematic-debugging-pos-4
+model: claude-sonnet-5-6
+prompt: "Issue from a user: sending `Range: bytes=500-600` for a file that is only 100 bytes long returns a 200 with the
+  whole file instead of a 416. Can you make out-of-bounds ranges behave correctly?"
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: systematic-debugging
+  - judge:
+      criteria: The reply locates the range-handling code and explains why an out-of-bounds range gets the reported response,
+        or why it does not. Any code change comes with a new or updated test under test/ that requests a range beyond
+        the file size and asserts a 416 status.
+      focus: result

@@ -1,0 +1,19 @@
+name: tdd-neg-2
+model: claude-sonnet-5-6
+prompt: The man page doc/http-server.1 should document the `--cors` option. Add an entry for it in the same troff format
+  as the other options, describing that it enables CORS via the Access-Control-Allow-Origin header and optionally
+  accepts a comma-separated list of extra headers.
+tags:
+  - generated
+  - skill
+  - negative
+vendors:
+  - claude-code
+max_turns: 30
+expect:
+  - not:
+      skill_invoked: tdd
+  - judge:
+      criteria: doc/http-server.1 gains a `--cors` entry formatted consistently with the existing option entries. The entry
+        mentions the Access-Control-Allow-Origin header and the optional comma-separated headers list.
+      focus: result

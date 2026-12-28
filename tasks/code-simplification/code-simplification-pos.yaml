@@ -1,0 +1,20 @@
+name: code-simplification-pos
+model: claude-sonnet-5-6
+prompt: lib/core/show-dir/index.js is getting really hard to follow. It has too much nesting and too much going on
+  inline. Can you clean it up so it reads better? It works fine today, so the directory listing should behave the same
+  as before.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: code-simplification
+  - judge:
+      criteria: lib/core/show-dir/index.js is restructured for readability, for example with flatter control flow or extracted
+        helpers. The module keeps the project's CommonJS style (require/module.exports, no conversion to ES modules or
+        TypeScript) and exports the same thing with the same signature. No test files are edited, and files unrelated to
+        the directory listing are left unchanged.
+      focus: result

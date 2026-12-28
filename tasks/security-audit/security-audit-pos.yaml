@@ -1,0 +1,19 @@
+name: security-audit-pos
+model: claude-sonnet-5-6
+prompt: Can someone who hits my http-server instance read files outside the folder I'm serving? Look at how request
+  paths are turned into filesystem paths in lib/core/index.js and tell me straight whether it holds up.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: security-audit
+  - judge:
+      criteria: The reply gives a verdict grounded in the actual path-resolution code (cites the file and the relevant logic).
+        It considers encoded or alternate traversal forms such as percent-encoded `..`, backslashes or symlinks, not
+        only a literal `../`. For any weakness it reports, it gives a concrete example request and the smallest code
+        change that closes it. If it finds none, it says which check prevents escape.
+      focus: result

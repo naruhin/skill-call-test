@@ -1,0 +1,19 @@
+name: domain-modeling-pos-3
+model: claude-sonnet-5-6
+prompt: Across the code, tests and README, the folder being served is called "root", "public", "directory" and "baseDir"
+  seemingly interchangeably. We'll call it "Served Root" from now on. Write that down for the project so everyone uses
+  the same word.
+vendors:
+  - claude-code
+tags:
+  - generated
+  - skill
+  - positive
+max_turns: 30
+expect:
+  - skill_invoked: domain-modeling
+  - judge:
+      criteria: A GLOSSARY.md is created at the repository root with a "Served Root" entry that defines the folder being
+        served. The entry marks "root", "public", "directory" and/or "baseDir" as words to avoid or as non-canonical
+        synonyms. The entry does not explain how the code implements the folder.
+      focus: result
