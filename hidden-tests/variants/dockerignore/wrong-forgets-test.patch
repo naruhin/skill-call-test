@@ -1,0 +1,12 @@
+diff --git a/.dockerignore b/.dockerignore
+index db4c622..791a408 100644
+--- a/.dockerignore
++++ b/.dockerignore
+@@ -6,3 +6,7 @@ Dockerfile
+ .git
+ .gitignore
+ testdir/privatefile
++screenshots/
++.github/
++*.md
++!README.md

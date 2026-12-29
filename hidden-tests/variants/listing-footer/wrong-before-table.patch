@@ -1,0 +1,12 @@
+diff --git a/lib/core/show-dir/index.js b/lib/core/show-dir/index.js
+index 001e41a..c915636 100644
+--- a/lib/core/show-dir/index.js
++++ b/lib/core/show-dir/index.js
+@@ -134,6 +134,7 @@ module.exports = (opts) => {
+             `<h1>Index of ${he.encode(pathname)}</h1>`,
+           ].join('\n')}\n`;
+ 
++          html += `<p>${files.length} item${files.length === 1 ? '' : 's'}</p>`;
+           html += '<table>';
+ 
+           const failed = false;

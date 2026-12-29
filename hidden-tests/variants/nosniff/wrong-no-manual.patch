@@ -1,0 +1,96 @@
+diff --git a/bin/http-server b/bin/http-server
+index d9820a5..b9fd2df 100755
+--- a/bin/http-server
++++ b/bin/http-server
+@@ -81,6 +81,7 @@ if (argv.h || argv.help) {
+     '  -K --key     Path to TLS key file (default: key.pem)',
+     '',
+     '  -r --robots        Respond to /robots.txt [User-agent: *\\nDisallow: /]',
++    '  --nosniff   Send "X-Content-Type-Options: nosniff" with every response',
+     '  --no-dotfiles      Do not show dotfiles',
+     '  --hide-permissions Do not show file permissions',
+     '  --mimetypes        Path to a .types file for custom mimetype definition',
+@@ -220,6 +221,7 @@ function listen(port) {
+     password: argv.password || process.env.NODE_HTTP_SERVER_PASSWORD,
+     headers: {},
+     allowedHosts,
++    nosniff: Boolean(argv['nosniff']),
+   };
+ 
+   function setHeader(str) {
+diff --git a/lib/core/aliases.json b/lib/core/aliases.json
+index 58c77b7..8cc09a9 100644
+--- a/lib/core/aliases.json
++++ b/lib/core/aliases.json
+@@ -1,4 +1,5 @@
+ {
++  "nosniff": [ "nosniff", "noSniff" ],
+   "autoIndex": [ "autoIndex", "autoindex" ],
+   "showDir": [ "showDir", "showdir" ],
+   "dirOverrides404": [
+diff --git a/lib/core/index.js b/lib/core/index.js
+index e386c54..61f5a22 100644
+--- a/lib/core/index.js
++++ b/lib/core/index.js
+@@ -172,6 +172,11 @@ module.exports = function createMiddleware(_dir, _options) {
+     // Figure out the path for the file from the given url
+     const parsed = url.parse(req.url);
+     let pathname = null;
++
++    if (opts.nosniff) {
++      res.setHeader('X-Content-Type-Options', 'nosniff');
++    }
++
+     let file = null;
+     let gzippedFile = null;
+     let brotliFile = null;
+diff --git a/lib/core/opts.js b/lib/core/opts.js
+index d042c40..604de66 100644
+--- a/lib/core/opts.js
++++ b/lib/core/opts.js
+@@ -47,6 +47,7 @@ module.exports = (opts) => {
+     coop: false,
+     cors: false,
+     privateNetworkAccess: false,
++    nosniff: false,
+     gzip: true,
+     brotli: false,
+     forceContentEncoding: false,
+@@ -210,6 +211,14 @@ module.exports = (opts) => {
+       }
+     });
+ 
++    aliases.nosniff.some((k) => {
++      if (isDeclared(k)) {
++        options.nosniff = opts[k];
++        return true;
++      }
++      return false;
++    });
++
+     aliases.headers.forEach((k) => {
+       if (isDeclared(k)) {
+         if (Array.isArray(opts[k])) {
+diff --git a/lib/http-server.js b/lib/http-server.js
+index 76a12f9..3723f4f 100644
+--- a/lib/http-server.js
++++ b/lib/http-server.js
+@@ -159,6 +159,10 @@ function HttpServer(options) {
+     } : null));
+   }
+ 
++  if (options.nosniff) {
++    this.headers['X-Content-Type-Options'] = 'nosniff';
++  }
++
+   if (options.privateNetworkAccess) {
+     this.headers['Access-Control-Allow-Private-Network'] = true;
+   }
+@@ -231,6 +235,7 @@ function HttpServer(options) {
+       forceContentEncoding: this.forceContentEncoding,
+       contentType: this.contentType,
+       mimetypes: options.mimetypes,
++      nosniff: options.nosniff,
+       handleError: typeof options.proxy !== 'string'
+     }));
+   }

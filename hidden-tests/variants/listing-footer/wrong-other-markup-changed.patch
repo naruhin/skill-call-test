@@ -1,0 +1,22 @@
+diff --git a/lib/core/show-dir/index.js b/lib/core/show-dir/index.js
+index 001e41a..d306a19 100644
+--- a/lib/core/show-dir/index.js
++++ b/lib/core/show-dir/index.js
+@@ -131,7 +131,7 @@ module.exports = (opts) => {
+             `    <style type="text/css">${css}</style>`,
+             '  </head>',
+             '  <body>',
+-            `<h1>Index of ${he.encode(pathname)}</h1>`,
++            `<h1 class="title">Index of ${he.encode(pathname)}</h1>`,
+           ].join('\n')}\n`;
+ 
+           html += '<table>';
+@@ -187,6 +187,8 @@ module.exports = (opts) => {
+           errs.sort((a, b) => a[0].toString().localeCompare(b[0].toString())).forEach(writeRow);
+ 
+           html += '</table>\n';
++          const count = dirs.filter((d) => d[0] !== '..').length + renderFiles.length + errs.length;
++          html += `<p class="count">${count} ${count === 1 ? 'item' : 'items'}</p>\n`;
+           html += `<br><address>Node.js ${
+             process.version
+             }/ <a href="https://github.com/http-party/http-server">http-server</a> ` +

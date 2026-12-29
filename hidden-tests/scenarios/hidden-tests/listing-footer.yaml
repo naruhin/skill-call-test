@@ -1,0 +1,18 @@
+# The prompt of generated/test-driven-development-pos-4 (2026-12-25), unchanged. A command checks the result now, not a model.
+name: listing-footer
+prompt: In the directory listing produced by lib/core/show-dir/index.js, add a footer line under the
+  file table that reads `N items`, where N is the number of entries listed, not counting the parent
+  `../` link. Use `1 item` for exactly one entry. Keep the rest of the listing markup unchanged.
+vendors:
+  - claude-code
+model: claude-sonnet-5-5
+max_turns: 30
+solution: .daedalyze/solutions/listing-footer
+expect:
+  - skill_invoked: test-driven-development
+  - script:
+      run: sh hidden-checks/run.sh listing-footer
+      files: .daedalyze/checks/files
+      image: dz-measure-http-server
+      timeout_seconds: 180
+    name: does all that was asked and breaks nothing

@@ -41,9 +41,24 @@ export const SKILLS = [
 /** The text that the superpowers plugin adds at the start of a session, for its three skills. */
 export const START_TEXT = { repo: "obra/superpowers", path: "skills/using-superpowers/SKILL.md" };
 
+/** The skill of `hidden-tests/`, and the scenarios of its four tasks: one set for the judge, one for the hidden tests. */
+export const TDD = skill("test-driven-development", "obra/superpowers", "skills/test-driven-development", HTTP);
+export const TDD_TASKS = {
+  "robots-noindex": "test-driven-development-pos",
+  nosniff: "test-driven-development-pos-3",
+  "listing-footer": "test-driven-development-pos-4",
+  dockerignore: "test-driven-development-neg-2",
+};
+/** The one of the four that does not fit the skill. */
+export const TDD_OTHER = "dockerignore";
+/** The Docker image with the dependencies of http-server, in which the hidden tests run. */
+export const CHECKS_IMAGE = "dz-measure-http-server";
+
 /** What each part of the test takes when no skill is named. */
 export const DEFAULTS = {
   called: SKILLS.map((s) => s.name),
   "without-start-text": ["systematic-debugging", "brainstorming"],
   helps: ["emil-design-eng", "web-design-guidelines", "supabase-postgres-best-practices"],
+  judge: [TDD.name],
+  "hidden-tests": [TDD.name],
 };
