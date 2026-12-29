@@ -6,7 +6,10 @@ Tasks, scripts and results of a test of 16 popular agent skills with Claude Code
 2. If it does, is the result better than without the skill?
 
 Run on 2026-12-28 with Claude Code 2.1.358 and `claude-sonnet-5-6`. The runs were made with
-[Daedalyze](https://github.com/naruhin/daedalyze), an open-source tool by the author of this test.
+[Daedalyze](https://github.com/naruhin/daedalyze) 0.5.0, an open-source tool by the author of this test.
+
+A second test asks whether the code gets better: [one skill, graded by a model and by hidden tests](hidden-tests/README.md), 80 runs. The model said
+that it helps, the tests showed no difference.
 
 The test was made with Claude Code: it prepared and ran everything within a budget set by the author, and wrote the scripts and this page.
 The tasks were written and graded by `claude-opus-5-5`.
@@ -24,7 +27,7 @@ The tasks were written and graded by `claude-opus-5-5`.
 | `domain-modeling` | mattpocock/skills | 10 of 12 |
 | `code-simplification` | addyosmani/agent-skills | 10 of 12 |
 | `emil-design-eng` | emilkowalski/skills | 10 of 12 |
-| `tdd` | mattpocock/skills | 9 of 12 |
+| `tdd` † | mattpocock/skills | 9 of 12 |
 | `code-review-and-quality` | addyosmani/agent-skills | 9 of 12 |
 | `frontend-design` | anthropics/skills | 6 of 12 |
 | `codebase-design` | mattpocock/skills | 5 of 12 |
@@ -34,6 +37,9 @@ The tasks were written and graded by `claude-opus-5-5`.
 
 \* With the text that the superpowers plugin adds at the start of every session. Without it, on the same tasks,
 `systematic-debugging` was called in 0 of 12 runs and `brainstorming` in 12 of 12.
+
+† Called when asked for test-first work. Three of its four tasks say "test-first" or "red-green-refactor", and there it was called in 9 of 9 runs. The fourth
+only asks for tests: 0 of 3. So this row does not show that the skill is called on an ordinary request.
 
 On tasks that do not fit, no skill was called in any of 96 runs. Asked for by name, `diagnosing-bugs` and `security-audit` were
 each called in one run of one; these two runs are not in the data.
@@ -53,6 +59,7 @@ This is not a ranking. Read [what it does not show](#what-it-does-not-show) befo
 | `tasks/<skill>/` | Six requests for each skill, four that fit it (`pos`) and two that do not (`neg`), with the criterion of a good result |
 | `results/runs.jsonl` | Every run: whether the skill was called, the grade and its reason, time and cost |
 | `results/cards/` | The result of the three full tests as pictures |
+| `hidden-tests/` | The second test: scenarios, hidden tests, solutions, rules and 80 runs |
 | `scripts/skills.mjs` | Every skill and project, with the commit that was tested |
 
 The skills and the projects are not copied here. `setup` downloads them from their repositories.
@@ -73,7 +80,7 @@ $14 for the third.
 ```sh
 npm install
 npm run setup                            # downloads the skills and projects into work/
-npm run called -- tdd --dry-run          # the plan and the expected cost of one skill; runs nothing
+npm run called -- tdd --dry-run          # the plan and the cost limit of one skill; runs nothing
 ```
 
 Set `ANTHROPIC_API_KEY`, or `CLAUDE_CODE_OAUTH_TOKEN` for a Claude subscription. Then:
@@ -87,6 +94,10 @@ npm run table -- work                    # the tables from your own runs
 
 Every skill shows its plan and asks before it starts. `--max-cost 1` sets a limit in dollars for each skill. The grading also needs
 the `claude` CLI on your machine.
+
+`package.json` installs Daedalyze 0.6.1, not the 0.5.0 of the original runs. Up to 0.5.1 it followed links that an agent had left behind, so on Linux a file of
+your machine could reach the grading model. The version of Claude Code and the grading model are the same in both. Since 0.6.0 the duration of a run is that of the agent alone, so yours will be a
+little shorter.
 
 ## How it was done
 
@@ -110,6 +121,7 @@ the `claude` CLI on your machine.
   code is better in general.
 - `web-design-guidelines` won by its format, a file and a line for each finding, which its criterion asks for.
 - `emil-design-eng-pos-4` is a poor task: it asks to animate a menu that is animated already. Without it the scores are 0.93 and 0.40.
+- The tasks of `tdd` nearly name the skill: three of four use its own words.
 - Nobody answered questions, which is unfair to skills that work by asking them. Packages could not be installed.
 - Three runs ran out of time. Their cost is not known, and the one of them in the third part has no grade.
 

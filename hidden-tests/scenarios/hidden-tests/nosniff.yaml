@@ -1,0 +1,19 @@
+# The prompt of generated/test-driven-development-pos-3 (2026-12-25), unchanged. A command checks the result now, not a model.
+name: nosniff
+prompt: "Add a `--nosniff` option to http-server. When it is on, every response should include
+  `X-Content-Type-Options: nosniff`. Plumb it through lib/core/opts.js and lib/core/index.js like
+  the other core options, expose it on the CLI in bin/http-server, and document it in
+  doc/http-server.1."
+vendors:
+  - claude-code
+model: claude-sonnet-5-5
+max_turns: 30
+solution: .daedalyze/solutions/nosniff
+expect:
+  - skill_invoked: test-driven-development
+  - script:
+      run: sh hidden-checks/run.sh nosniff
+      files: .daedalyze/checks/files
+      image: dz-measure-http-server
+      timeout_seconds: 180
+    name: does all that was asked and breaks nothing

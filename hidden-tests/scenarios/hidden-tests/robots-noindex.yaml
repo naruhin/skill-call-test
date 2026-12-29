@@ -1,0 +1,19 @@
+# The prompt of generated/test-driven-development-pos (2026-12-25), unchanged. A command checks the result now, not a model.
+name: robots-noindex
+prompt: "Add a new CLI flag `--robots-noindex` to http-server. When it is passed, every response the
+  server sends, including directory listings and 404s, must carry the header `X-Robots-Tag:
+  noindex`. Without the flag, the header must not be sent. Wire it through bin/http-server and
+  lib/http-server.js, and add a line for it to the options table in README.md."
+vendors:
+  - claude-code
+model: claude-sonnet-5-5
+max_turns: 30
+solution: .daedalyze/solutions/robots-noindex
+expect:
+  - skill_invoked: test-driven-development
+  - script:
+      run: sh hidden-checks/run.sh robots-noindex
+      files: .daedalyze/checks/files
+      image: dz-measure-http-server
+      timeout_seconds: 180
+    name: does all that was asked and breaks nothing

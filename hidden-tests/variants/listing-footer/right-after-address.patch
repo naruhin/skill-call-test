@@ -1,0 +1,12 @@
+diff --git a/lib/core/show-dir/index.js b/lib/core/show-dir/index.js
+index 001e41a..870b319 100644
+--- a/lib/core/show-dir/index.js
++++ b/lib/core/show-dir/index.js
+@@ -192,6 +192,7 @@ module.exports = (opts) => {
+             }/ <a href="https://github.com/http-party/http-server">http-server</a> ` +
+             `server running @ ${
+             he.encode(req.headers.host || '')}</address>\n` +
++            `<p>${files.length} item${files.length === 1 ? '' : 's'}</p>` +
+             '</body></html>'
+           ;
+ 

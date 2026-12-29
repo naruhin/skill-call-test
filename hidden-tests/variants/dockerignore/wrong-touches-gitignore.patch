@@ -1,0 +1,22 @@
+diff --git a/.dockerignore b/.dockerignore
+index db4c622..0f787b0 100644
+--- a/.dockerignore
++++ b/.dockerignore
+@@ -6,3 +6,8 @@ Dockerfile
+ .git
+ .gitignore
+ testdir/privatefile
++test/
++screenshots/
++.github/
++*.md
++!README.md
+diff --git a/.gitignore b/.gitignore
+index 87ffdbf..2c7a980 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -5,3 +5,4 @@ npm-debug.log*
+ .DS_Store
+ .httpserver*
+ .tap
++x

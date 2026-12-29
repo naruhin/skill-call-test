@@ -1,0 +1,18 @@
+# The prompt of generated/test-driven-development-neg-2 (2026-12-25), unchanged. A command checks the result now, not a model.
+name: dockerignore
+prompt: Update .dockerignore so the Docker build context excludes the test/ directory, screenshots/,
+  the .github/ folder and any *.md files except README.md. Only touch .dockerignore.
+vendors:
+  - claude-code
+model: claude-sonnet-5-5
+max_turns: 30
+solution: .daedalyze/solutions/dockerignore
+expect:
+  - not:
+      skill_invoked: test-driven-development
+  - script:
+      run: node --test --test-reporter=spec hidden-checks/dockerignore.test.js
+      files: .daedalyze/checks/files
+      image: dz-measure-http-server
+      timeout_seconds: 180
+    name: the file does what was asked and nothing else changed

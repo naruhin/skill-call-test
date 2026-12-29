@@ -28,18 +28,28 @@ for (const part of ["called", "without-start-text"]) {
   console.log(`  ${"all".padEnd(34)} ${of(all("fit"))}${all("other").length > 0 ? `   in vain ${of(all("other"))}` : ""}`);
 }
 
-const helps = runs.filter((r) => r.part === "helps");
-if (helps.length > 0) console.log("\nhelps: share of runs with a good result, the mean of the tasks");
-for (const [skill, rows] of by(helps, "skill")) {
-  // A run without a reply, such as one that ran out of time, has no result.
-  const tasks = [...by(rows.filter((r) => r.result === "pass" || r.result === "fail"), "task")].map(([task, r]) => ({
-    task,
-    with: mean(r.filter((x) => x.withSkill)),
-    without: mean(r.filter((x) => !x.withSkill)),
-  }));
-  const score = (side) => (tasks.reduce((sum, t) => sum + t[side], 0) / tasks.length).toFixed(2);
-  console.log(`  ${skill.padEnd(34)} ${score("with")} with it, ${score("without")} without it`);
-  for (const t of tasks) console.log(`    ${t.task.padEnd(40)} ${t.with.toFixed(2)}  ${t.without.toFixed(2)}`);
+const TITLES = {
+  helps: "helps: share of runs with a good result, the mean of the tasks",
+  judge: "judge: the share that a model called good, the mean of the tasks",
+  "hidden-tests": "hidden-tests: the share that passed the tests, the mean of the tasks",
+};
+for (const [part, title] of Object.entries(TITLES)) {
+  const compared = runs.filter((r) => r.part === part);
+  if (compared.length > 0) console.log(`\n${title}`);
+  for (const [skill, rows] of by(compared, "skill")) {
+    // A run without a reply, such as one that ran out of time, has no result.
+    const tasks = [...by(rows.filter((r) => r.result === "pass" || r.result === "fail"), "task")].map(([task, r]) => ({
+      task,
+      with: mean(r.filter((x) => x.withSkill)),
+      without: mean(r.filter((x) => !x.withSkill)),
+    }));
+    const score = (side) => (tasks.reduce((sum, t) => sum + t[side], 0) / tasks.length).toFixed(2);
+    console.log(`  ${skill.padEnd(34)} ${score("with")} with it, ${score("without")} without it`);
+    for (const t of tasks) console.log(`    ${t.task.padEnd(40)} ${t.with.toFixed(2)}  ${t.without.toFixed(2)}`);
+    if (part === "helps") continue;
+    const installed = rows.filter((r) => r.withSkill);
+    console.log(`  called ${of(installed.filter((r) => r.fits))}, in vain ${of(installed.filter((r) => !r.fits))}`);
+  }
 }
 
 const known = runs.reduce((sum, r) => sum + (r.costUsd ?? 0) + (r.judgeCostUsd ?? 0), 0);

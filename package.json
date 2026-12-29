@@ -11,7 +11,10 @@
     "called": "node scripts/run.mjs called",
     "without-start-text": "node scripts/run.mjs without-start-text",
     "helps": "node scripts/run.mjs helps",
+    "judge": "node scripts/run.mjs judge",
+    "hidden-tests": "node scripts/run.mjs hidden-tests",
+    "checks": "node scripts/checks.mjs",
     "table": "node scripts/table.mjs"
   },
-  "dependencies": { "@daedalyze/cli": "0.5.0" }
+  "dependencies": { "@daedalyze/cli": "0.6.1" }
 }
