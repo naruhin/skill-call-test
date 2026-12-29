@@ -58,7 +58,8 @@ function patched(patch, to) {
   for (const file of files) cpSync(join(source(TDD.project), file), join(to, file));
   // Without the ceiling git takes the paths of the patch from the root of this repository and skips them.
   const env = { ...process.env, GIT_CEILING_DIRECTORIES: dirname(to) };
-  execFileSync("git", ["-c", "core.autocrlf=false", "-c", "core.fileMode=false", "apply", patch], { cwd: to, env, stdio: "inherit" });
+  // On Windows git warns that a file is not executable. An error is thrown with what git said.
+  execFileSync("git", ["-c", "core.autocrlf=false", "apply", patch], { cwd: to, env, stdio: ["ignore", "ignore", "pipe"] });
 }
 
 /** The hash of every file of the project but .dockerignore: one task may change nothing else. */
